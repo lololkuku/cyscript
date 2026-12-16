@@ -1611,6 +1611,11 @@
             msg: "minulla ei ole mitään erotiikkaharrastusta ",
             sound: new Audio("https://lololkuku.github.io/cyaanet/erotiikkaharrastus.mp3"),
         },
+        {
+            btnText: "yksi vielä",
+            msg: "yksi vielä jos tarjotaan, sitten poistumme nukkumaan ",
+            sound: new Audio("https://lololkuku.github.io/cyaanet/yksivielä.m4a"),
+        },
     ]
     // napit loppu
     
