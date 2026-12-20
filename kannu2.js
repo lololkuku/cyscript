@@ -21,6 +21,7 @@
     const randomEmosBtn = document.createElement("button");
     const randomPipeBtn = document.createElement("button");
     const randomUserBtn = document.createElement("button");
+    const randomOrangeUserBtn = document.createElement("button");
     const randomAaniBtn = document.createElement("button");
 
     const tadaa = new Audio("https://i.ylilauta.org/fe/13/fe13e32d5f50131a.m4a");
@@ -43,6 +44,7 @@
     topBtnCont.appendChild(randomEmosBtn);
     topBtnCont.appendChild(randomPipeBtn)
     topBtnCont.appendChild(randomUserBtn)
+    topBtnCont.appendChild(randomOrangeUserBtn)
     topBtnCont.appendChild(randomAaniBtn)
 
       const soundBtns = [
@@ -1736,6 +1738,26 @@
         socket.emit("chatMsg", {msg: randomUser});
         socket.emit("chatMsg", {msg:"random."})
     });
+
+    randomOrangeUserBtn.className = "btn btn-sm btn-default";
+    randomOrangeUserBtn.style.float = "right";
+    randomOrangeUserBtn.textContent = "Random oranssi";
+    randomOrangeUserBtn.addEventListener("click", () => {
+        if(spamlock)
+            return;
+
+        spamlock = true;
+
+        //temp 3000
+        setTimeout(() => {spamlock = false}, 3000)
+        const users = [...document.querySelectorAll("#userlist div span:is(.userlist_owner, .userlist_op)")]
+        let randomUser = users[Math.floor(Math.random() * users.length)].textContent
+        randomUser = randomUser.slice(0,1) + "​" + randomUser.slice(1)
+        socket.emit("chatMsg", {msg:"-"})
+        socket.emit("chatMsg", {msg: randomUser});
+        socket.emit("chatMsg", {msg:"random."})
+    });
+
 
     randomPipeBtn.className = "btn btn-sm btn-default";
     randomPipeBtn.style.float = "right";
