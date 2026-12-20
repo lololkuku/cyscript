@@ -1713,8 +1713,6 @@
 
         spamlock = true;
 
-        console.log("lähetä 1x random emo")
-
         //temp 3000
         setTimeout(() => {spamlock = false}, 3000)
         socket.emit("chatMsg", {msg: CHANNEL.emotes[Math.floor(Math.random() * CHANNEL.emotes.length)].name + " random. "})
@@ -1768,7 +1766,6 @@
         setTimeout(() => {randomAaniSpamlock = false}, 30000)
  
         const randomBtn = soundBtns[Math.floor(Math.random() * soundBtns.length)] 
-        console.log("random btn:", randomBtn)
         socket.emit("chatMsg", {msg: randomBtn.msg});
         socket.emit("chatMsg", {msg: " random. "})
     });
@@ -1838,7 +1835,6 @@
             if(msgs[msgs.length - 1].classList.contains("small-emos")) {
                 msg = msgs[msgs.length - 1];
                 const emotes = msg.getElementsByClassName("channel-emote");
-                console.log("eka randomemo lohko")
                 msg.innerHTML += " <span class='randomEmo'>RANDOM</span>";
 
                 for(let i = 0; i < emotes.length; i++) {
@@ -1858,7 +1854,6 @@
                 return;
             }
             let msgText = msg.textContent;
-            console.log("msgtext", msgText)
             let msgTextSound = "";
 
             if(msgText.slice(msgText.length - 9, msgText.length) == " random. ")
@@ -1917,10 +1912,8 @@
                 const rnd = Math.floor((Math.random() * 100)+1);
                 socket.emit("chatMsg", {msg: "/me rolled " + rnd});
             }
-            console.log("msg innerhtml", msg.innerHTML)
 
             if(msg.innerHTML.trim() === "random.") {
-                console.log("toka randomemo lohko")
 
                 msg.innerHTML = "<span class='randomEmo'>RANDOM</span>"
             }
@@ -1970,8 +1963,6 @@
                 const prevMsg = msg.parentElement.previousElementSibling?.querySelector('span:last-of-type')
                 const prevEmo = prevMsg?.querySelector("img")
                 if(prevMsg && prevMsg.children.length === 1 && prevEmo) {
-                    console.log("jeess")
-                    console.log(prevEmo)
                     prevEmo.classList.add("pipenaama")                  
                 }
             }
@@ -1985,7 +1976,6 @@
             }
             if(msgText.slice(msgText.length - 9, msgText.length) == " random. " && msg.innerHTML.split(">").length == 2) {
                 let msgHtml = msg.innerHTML.split(">");
-                console.log("neljäs randomemo lohko")
                 msgHtml[1] = " <span class='randomEmo'>RANDOM</span>";
                 msgHtml = msgHtml.join(">");
                 msg.innerHTML = msgHtml;
@@ -1994,8 +1984,7 @@
             else if(msgText.slice(msgText.length - 9, msgText.length) == " random. ") {
 
                 let msgHtml = msg.innerHTML.slice(0,msgText.length-9);
-                console.log("viides  randomemo lohko")
-                console.log("msg", msg)
+
                 msgHtml += " <span class='randomEmo'>RANDOM</span>";
                 msg.innerHTML = msgHtml;
             }
