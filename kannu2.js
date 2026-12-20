@@ -1618,6 +1618,11 @@
             msg: "yksi vielä jos tarjotaan, sitten poistumme nukkumaan ",
             sound: new Audio("https://lololkuku.github.io/cyaanet/yksivielä.m4a"),
         },
+        {
+            btnText: "konjakkipauk",
+            msg: "mitä otatsä konjakkipaukut ",
+            sound: new Audio("https://lololkuku.github.io/cyaanet/konjakki.m4a"),
+        },
     ]
     // napit loppu
     
