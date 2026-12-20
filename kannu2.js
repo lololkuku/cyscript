@@ -1713,6 +1713,8 @@
 
         spamlock = true;
 
+        console.log("lähetä 1x random emo")
+
         //temp 3000
         setTimeout(() => {spamlock = false}, 3000)
         socket.emit("chatMsg", {msg: CHANNEL.emotes[Math.floor(Math.random() * CHANNEL.emotes.length)].name + " random. "})
@@ -1836,7 +1838,7 @@
             if(msgs[msgs.length - 1].classList.contains("small-emos")) {
                 msg = msgs[msgs.length - 1];
                 const emotes = msg.getElementsByClassName("channel-emote");
-
+                console.log("eka randomemo lohko")
                 msg.innerHTML += " <span class='randomEmo'>RANDOM</span>";
 
                 for(let i = 0; i < emotes.length; i++) {
@@ -1856,6 +1858,7 @@
                 return;
             }
             let msgText = msg.textContent;
+            console.log("msgtext", msgText)
             let msgTextSound = "";
 
             if(msgText.slice(msgText.length - 9, msgText.length) == " random. ")
@@ -1914,8 +1917,11 @@
                 const rnd = Math.floor((Math.random() * 100)+1);
                 socket.emit("chatMsg", {msg: "/me rolled " + rnd});
             }
+            console.log("msg innerhtml", msg.innerHTML)
 
-            if(msgText === " random. ") {
+            if(msg.innerHTML.trim() === "random.") {
+                console.log("toka randomemo lohko")
+
                 msg.innerHTML = "<span class='randomEmo'>RANDOM</span>"
             }
 
@@ -1946,8 +1952,10 @@
                 socket.emit("chatMsg", {msg: "nappeja: " + btns + " kpl :ismokolme"})
             }
 
-            if(msgText == "random.")
+            /*if(msgText == "random.") {
+                console.log("kolmas random emo lohko")
                 msg.innerHTML = "<span class='randomEmo'>RANDOM</span>"
+            }*/
  
             if(msg.innerHTML.split(" <").length == 2 && msg.innerHTML.split(" <")[0] == "pipe") {
                 const msgParentClassname = msg.parentElement.className;
@@ -1977,13 +1985,17 @@
             }
             if(msgText.slice(msgText.length - 9, msgText.length) == " random. " && msg.innerHTML.split(">").length == 2) {
                 let msgHtml = msg.innerHTML.split(">");
+                console.log("neljäs randomemo lohko")
                 msgHtml[1] = " <span class='randomEmo'>RANDOM</span>";
                 msgHtml = msgHtml.join(">");
                 msg.innerHTML = msgHtml;
             }
                 //(msgText.slice(msgText.length - 9, msgText.length) == " random. " && soundIndex > -1)
             else if(msgText.slice(msgText.length - 9, msgText.length) == " random. ") {
+
                 let msgHtml = msg.innerHTML.slice(0,msgText.length-9);
+                console.log("viides  randomemo lohko")
+                console.log("msg", msg)
                 msgHtml += " <span class='randomEmo'>RANDOM</span>";
                 msg.innerHTML = msgHtml;
             }
